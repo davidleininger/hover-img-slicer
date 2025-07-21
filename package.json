@@ -1,0 +1,52 @@
+{
+  "name": "hover-img-slicer",
+  "version": "1.0.0",
+  "description": "A lightweight JavaScript tool that creates animated column slicing effects on images with customizable hover animations",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "src/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist/", "src/", "README.md"],
+  "scripts": {
+    "build": "rollup -c",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "dev": "rollup -c -w",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "image",
+    "animation",
+    "hover",
+    "slicer",
+    "css-grid",
+    "javascript",
+    "frontend",
+    "ui"
+  ],
+  "author": "davidleininger",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davidleininger/hover-img-slicer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/davidleininger/hover-img-slicer/issues"
+  },
+  "homepage": "https://github.com/davidleininger/hover-img-slicer#readme",
+  "devDependencies": {
+    "@babel/core": "^7.23.6",
+    "@babel/preset-env": "^7.23.6",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-terser": "^0.4.4",
+    "babel-jest": "^29.7.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "rollup": "^4.9.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "browserslist": ["> 1%", "last 2 versions", "not dead"]
+}

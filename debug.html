@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>ImageSlicer Debug</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			margin: 20px;
+			background: #f0f0f0;
+		}
+
+		.test-container {
+			background: white;
+			padding: 20px;
+			margin: 20px 0;
+			border-radius: 8px;
+		}
+
+		img {
+			width: 100%;
+			max-width: 500px;
+			height: auto;
+			border-radius: 4px;
+		}
+	</style>
+</head>
+
+<body>
+	<h1>ImageSlicer Debug</h1>
+
+	<div class="test-container">
+		<h3>Test 1: Manual initialization (no auto-init)</h3>
+		<button id="test1-btn">Initialize Slicer</button>
+		<div>
+			<img src="https://picsum.photos/400/300?random=1" alt="Test image" id="test-img" />
+		</div>
+	</div>
+
+	<div class="test-container">
+		<h3>Test 2: Auto initialization with class</h3>
+		<div>
+			<img src="https://picsum.photos/400/300?random=2" alt="Auto test" class="img-slicer" />
+		</div>
+	</div>
+
+	<div class="test-container">
+		<h3>Test 3: Data attribute</h3>
+		<div>
+			<img src="https://picsum.photos/400/300?random=3" alt="Data test" data-slices="6" />
+		</div>
+	</div>
+
+	<div id="debug-output">
+		<h3>Debug Output:</h3>
+		<pre id="debug-log"></pre>
+	</div>
+
+	<script type="module">
+		const debugLog = document.getElementById('debug-log');
+
+		function log(...args) {
+			console.log(...args);
+			debugLog.textContent += args.join(' ') + '\n';
+		}
+
+		log('Starting debug...');
+
+		try {
+			// Import the library
+			log('Importing ImageSlicer...');
+			const { default: ImageSlicer } = await import('./src/index.js');
+			log('ImageSlicer imported:', typeof ImageSlicer);
+
+			// Test 1: Manual initialization
+			const manualSlicer = new ImageSlicer({ autoInit: false });
+			log('Manual slicer created');
+
+			document.getElementById('test1-btn').addEventListener('click', async () => {
+				try {
+					log('Manual slice button clicked');
+					const img = document.getElementById('test-img');
+					log('Found image:', img.src);
+
+					const result = await manualSlicer.sliceImage(img, 0);
+					log('Slice result:', result);
+
+					// Check if slices were created
+					const slicesWrapper = img.parentElement.querySelector('.slices');
+					log('Slices wrapper found:', !!slicesWrapper);
+
+					if (slicesWrapper) {
+						log('Number of slices:', slicesWrapper.children.length);
+						log('Wrapper background:', slicesWrapper.style.backgroundImage);
+					}
+
+				} catch (error) {
+					log('Error in manual slice:', error.message);
+					console.error(error);
+				}
+			});
+
+			// Test 2: Auto initialization
+			log('Creating auto slicer...');
+			const autoSlicer = new ImageSlicer();
+			log('Auto slicer created');
+
+			// Wait a bit and check results
+			setTimeout(() => {
+				const autoSlices = document.querySelectorAll('.slices');
+				log('Auto-initialized slices found:', autoSlices.length);
+
+				autoSlices.forEach((slice, index) => {
+					log(`Slice ${index}:`, slice.style.backgroundImage ? 'has background' : 'no background');
+				});
+			}, 1000);
+
+		} catch (error) {
+			log('Error importing or initializing:', error.message);
+			console.error(error);
+		}
+	</script>
+</body>
+
+</html>
