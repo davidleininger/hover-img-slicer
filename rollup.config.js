@@ -1,5 +1,6 @@
 import resolve from "@rollup/plugin-node-resolve";
 import terser from "@rollup/plugin-terser";
+import typescript from "@rollup/plugin-typescript";
 import { createRequire } from "module";
 
 const require = createRequire(import.meta.url);
@@ -17,49 +18,75 @@ const banner = `/*!
 export default [
   // ES Module build
   {
-    input: "src/index.js",
+    input: "src/index.ts",
     output: {
       file: "dist/index.esm.js",
       format: "es",
-      banner
+      banner,
+      exports: "auto"
     },
-    plugins: [resolve()]
+    plugins: [
+      typescript({
+        declaration: true,
+        declarationDir: "./dist",
+        rootDir: "./src"
+      }),
+      resolve()
+    ]
   },
 
   // CommonJS build
   {
-    input: "src/index.js",
+    input: "src/index.ts",
     output: {
       file: "dist/index.js",
       format: "cjs",
       banner,
-      exports: "auto"
+      exports: "named"
     },
-    plugins: [resolve()]
+    plugins: [
+      typescript({
+        declaration: false,
+        declarationDir: undefined
+      }),
+      resolve()
+    ]
   },
 
   // UMD build (for browsers)
   {
-    input: "src/index.js",
+    input: "src/index.ts",
     output: {
       file: "dist/hover-img-slicer.umd.js",
       format: "umd",
       name: "ImageSlicer",
-      banner
+      banner,
+      exports: "auto"
     },
-    plugins: [resolve()]
+    plugins: [
+      typescript({
+        declaration: false,
+        declarationDir: undefined
+      }),
+      resolve()
+    ]
   },
 
   // UMD minified build
   {
-    input: "src/index.js",
+    input: "src/index.ts",
     output: {
       file: "dist/hover-img-slicer.umd.min.js",
       format: "umd",
       name: "ImageSlicer",
-      banner
+      banner,
+      exports: "auto"
     },
     plugins: [
+      typescript({
+        declaration: false,
+        declarationDir: undefined
+      }),
       resolve(),
       terser({
         output: {
